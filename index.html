@@ -3,173 +3,305 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>KET (@Lolya_chan) — что рисую, а что нет</title>
+<title>KET (@Lolya_chan) — художник</title>
+<meta name="description" content="Страница художника KET (@Lolya_chan): что рисую и что нет, прайсы, примеры работ и контакты.">
 <style>
 :root{
-  --bg:#0b1e33; --panel:#14365b; --panel2:#102c4c; --line:#234a73;
-  --text:#e6eef7; --muted:#9fb3c8;
+  --bg:#0b1e33; --bg2:#0e2640; --panel:#14365b; --panel2:#102c4c; --line:#234a73;
+  --text:#e6eef7; --muted:#9fb3c8; --accent:#5aa9e6;
   --yes:#3fbf6f; --yes-bg:rgba(63,191,111,.14);
   --maybe:#e6b93c; --maybe-bg:rgba(230,185,60,.14);
   --no:#e05555; --no-bg:rgba(224,85,85,.14);
 }
 *{box-sizing:border-box}
-html,body{margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font-family:Inter,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:15px;line-height:1.45}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#173f6b 0%,transparent 60%),radial-gradient(900px 500px at -10% 20%,#12304f 0%,transparent 60%),var(--bg);color:var(--text);font-family:Inter,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:15px;line-height:1.5;min-height:100vh}
 button,input{font:inherit;color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:18px 16px 60px}
-header.top{background:linear-gradient(180deg,#14365b,#0f2b4a);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
-.artist{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-start;justify-content:space-between}
-.artist h1{margin:0;font-size:26px;font-weight:700;letter-spacing:.2px}
-.artist h1 .handle{color:#8fc1f0;font-weight:500}
-.sub{color:var(--muted);margin-top:4px}
-.price{background:#0b1e33;border:1px solid var(--line);border-radius:10px;padding:8px 14px;text-align:right}
-.price b{display:block;font-size:22px;color:#fff}
-.price span{color:var(--muted);font-size:13px}
-.counts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.count{flex:1 1 150px;border-radius:10px;padding:10px 14px;border:1px solid var(--line);background:var(--panel2);display:flex;justify-content:space-between;align-items:center;gap:10px}
-.count b{font-size:22px}
-.count.yes{border-color:rgba(63,191,111,.55)} .count.yes b{color:var(--yes)}
-.count.maybe{border-color:rgba(230,185,60,.55)} .count.maybe b{color:var(--maybe)}
-.count.no{border-color:rgba(224,85,85,.55)} .count.no b{color:var(--no)}
-.info{margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px 18px;border-top:1px solid var(--line);padding-top:12px}
-.info div{color:#c9d8e8;font-size:14px}
-.info div::before{content:"• ";color:#8fc1f0}
-.toolbar{position:sticky;top:0;z-index:5;background:rgba(11,30,51,.96);backdrop-filter:blur(4px);padding:12px 0 10px;margin-top:10px;border-bottom:1px solid var(--line)}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.row + .row{margin-top:8px}
-.seg{display:inline-flex;flex-wrap:wrap;max-width:100%;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--panel2)}
-.seg button{white-space:nowrap;background:transparent;border:0;padding:7px 12px;cursor:pointer;color:#c9d8e8;border-right:1px solid var(--line)}
+a{color:var(--accent)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 16px 60px}
+
+/* header */
+.hero{display:flex;flex-wrap:wrap;align-items:center;gap:18px 22px;padding:34px 0 18px}
+.avatar{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font-size:34px;font-weight:800;color:#fff;background:linear-gradient(135deg,#2d86cf,#7b5cff);box-shadow:0 0 0 3px rgba(90,169,230,.35),0 10px 30px rgba(0,0,0,.35);flex:none}
+.hero h1{margin:0;font-size:32px;letter-spacing:.2px}
+.hero h1 span{color:#8fc1f0;font-weight:500}
+.hero .tagline{color:var(--muted);margin-top:4px}
+.hero .price{margin-left:auto;background:rgba(20,54,91,.7);border:1px solid var(--line);border-radius:14px;padding:10px 18px;text-align:right;backdrop-filter:blur(6px)}
+.hero .price b{display:block;font-size:24px}
+.hero .price small{color:var(--muted)}
+
+/* nav */
+nav.tabs{position:sticky;top:0;z-index:10;padding:10px 0;background:linear-gradient(180deg,rgba(11,30,51,.97),rgba(11,30,51,.9));backdrop-filter:blur(8px)}
+.tabsin{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:rgba(16,44,76,.8);border:1px solid var(--line);border-radius:14px;padding:6px}
+.tab{border:0;background:transparent;border-radius:10px;padding:11px 10px;cursor:pointer;color:#c9d8e8;font-weight:600;transition:background .2s,color .2s,transform .15s;white-space:nowrap}
+.tab:hover{background:rgba(90,169,230,.12);color:#fff}
+.tab.on{background:linear-gradient(135deg,#1f6fb2,#2d86cf);color:#fff;box-shadow:0 6px 18px rgba(31,111,178,.35)}
+.tab small{display:block;font-weight:400;font-size:12px;opacity:.8}
+
+.page{display:none}
+.page.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.sect-title{margin:22px 0 6px;font-size:24px}
+.sect-sub{margin:0 0 16px;color:var(--muted)}
+
+/* list */
+.infogrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:16px}
+.info{background:rgba(16,44,76,.75);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:#c9d8e8;font-size:14px}
+.info b{display:block;color:#fff;margin-bottom:2px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.seg{display:inline-flex;flex-wrap:wrap;max-width:100%;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel2)}
+.seg button{white-space:nowrap;background:transparent;border:0;padding:8px 12px;cursor:pointer;color:#c9d8e8;border-right:1px solid var(--line)}
 .seg button:last-child{border-right:0}
 .seg button.on{background:#1f4d7d;color:#fff;font-weight:600}
 .seg button.f-yes.on{background:var(--yes);color:#06210f}
 .seg button.f-maybe.on{background:var(--maybe);color:#2a2000}
 .seg button.f-no.on{background:var(--no);color:#fff}
-.search{flex:1 1 240px;min-width:180px;background:#081829;border:1px solid var(--line);border-radius:9px;padding:8px 12px;outline:none}
+.search{flex:1 1 220px;min-width:170px;background:#081829;border:1px solid var(--line);border-radius:10px;padding:8px 12px;outline:none}
 .search:focus{border-color:#4f86bd}
-.btn{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:7px 12px;cursor:pointer}
+.btn{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 13px;cursor:pointer;transition:border-color .2s,transform .15s}
 .btn:hover{border-color:#4f86bd}
+.btn:active{transform:scale(.98)}
 .btn.primary{background:#1f6fb2;border-color:#2d86cf;color:#fff;font-weight:600}
-.switch{display:inline-flex;align-items:center;gap:8px;cursor:pointer;user-select:none;padding:6px 10px;border:1px solid var(--line);border-radius:9px;background:var(--panel2)}
+.switch{display:inline-flex;align-items:center;gap:8px;cursor:pointer;user-select:none;padding:7px 11px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--muted);font-size:14px}
 .switch input{accent-color:#e6b93c;width:16px;height:16px}
-body.edit .switch{border-color:var(--maybe)}
-.editbar{display:none;margin-top:8px;padding:8px 12px;border-radius:9px;background:rgba(230,185,60,.12);border:1px dashed rgba(230,185,60,.6);color:#f3dfa0;font-size:14px}
+body.edit .switch{border-color:var(--maybe);color:#f3dfa0}
+.editbar{display:none;margin:-4px 0 14px;padding:8px 12px;border-radius:10px;background:rgba(230,185,60,.12);border:1px dashed rgba(230,185,60,.6);color:#f3dfa0;font-size:14px}
 body.edit .editbar{display:block}
 .editonly{display:none}
 body.edit .editonly{display:inline-flex}
-.hint{color:var(--muted);font-size:13px;margin:10px 0 0}
 
-section.layer{margin-top:18px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel2)}
-.lhead{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;padding:12px 16px;border-left:6px solid var(--accent,#38BDF8);background:linear-gradient(90deg,color-mix(in srgb,var(--accent,#38BDF8) 28%,#102c4c),#102c4c 70%)}
-.lhead h2{margin:0;font-size:18px}
-.lhead .pct{color:#c9d8e8;font-size:13px}
-.lhead .lc{margin-left:auto;display:flex;gap:6px;font-size:13px}
-.lhead p{flex-basis:100%;margin:2px 0 0;color:var(--muted);font-size:13.5px}
-.pill{border-radius:999px;padding:1px 8px;font-weight:600}
-.pill.yes{background:var(--yes-bg);color:var(--yes)} .pill.maybe{background:var(--maybe-bg);color:var(--maybe)} .pill.no{background:var(--no-bg);color:var(--no)}
-
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;padding:10px}
-.card{border:1px solid var(--line);border-left:4px solid var(--muted);border-radius:9px;background:#0e2742;overflow:hidden;align-self:start}
-.card.yes{border-left-color:var(--yes)} .card.maybe{border-left-color:var(--maybe)} .card.no{border-left-color:var(--no)}
-.card.changed{outline:1px dashed var(--maybe);outline-offset:-1px}
-.chead{display:flex;gap:8px;align-items:flex-start;padding:9px 10px;cursor:pointer}
-.chead:hover{background:#123054}
-.cname{flex:1;font-weight:600}
-.cname small{display:block;font-weight:400;color:var(--muted);font-size:12.5px;margin-top:2px;word-break:break-word}
-.arrow{color:var(--muted);transition:transform .2s;margin-top:2px}
-.card.open .arrow{transform:rotate(90deg)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start}
+.col{border:1px solid var(--line);border-radius:14px;background:rgba(16,44,76,.75);overflow:hidden}
+.colhead{padding:12px 16px;font-weight:700;font-size:17px;display:flex;justify-content:space-between;align-items:center}
+.col.yes .colhead{background:rgba(63,191,111,.2);color:#9fe6b8;border-bottom:2px solid var(--yes)}
+.col.maybe .colhead{background:rgba(230,185,60,.18);color:#f3dfa0;border-bottom:2px solid var(--maybe)}
+.col.no .colhead{background:rgba(224,85,85,.18);color:#f3a9a9;border-bottom:2px solid var(--no)}
+.colhead .n{font-size:14px;opacity:.85;background:rgba(0,0,0,.2);border-radius:999px;padding:1px 9px}
+.items{display:flex;flex-direction:column;gap:8px;padding:10px}
+.item{border:1px solid var(--line);border-left:4px solid var(--muted);border-radius:10px;background:#0e2742;overflow:hidden;transition:border-color .2s}
+.item.yes{border-left-color:var(--yes)} .item.maybe{border-left-color:var(--maybe)} .item.no{border-left-color:var(--no)}
+.item.changed{outline:1px dashed var(--maybe);outline-offset:-1px}
+.ihead{display:flex;gap:8px;align-items:flex-start;padding:10px 11px;cursor:pointer}
+.ihead:hover{background:#123054}
+.iname{flex:1;font-weight:600}
+.iname small{display:block;font-weight:400;color:var(--muted);font-size:12.5px;margin-top:2px;word-break:break-word}
+.arrow{color:var(--muted);transition:transform .25s;margin-top:2px}
+.item.open .arrow{transform:rotate(90deg)}
 .st{border:1px solid transparent;border-radius:999px;padding:2px 9px;font-size:12.5px;font-weight:700;white-space:nowrap;cursor:default}
 .st.yes{background:var(--yes-bg);color:var(--yes);border-color:rgba(63,191,111,.5)}
 .st.maybe{background:var(--maybe-bg);color:var(--maybe);border-color:rgba(230,185,60,.5)}
 .st.no{background:var(--no-bg);color:var(--no);border-color:rgba(224,85,85,.5)}
 body.edit .st{cursor:pointer;box-shadow:0 0 0 2px rgba(230,185,60,.25)}
 body.edit .st:hover{filter:brightness(1.25)}
-.det{max-height:0;overflow:hidden;transition:max-height .25s ease}
-.card.open .det{max-height:400px}
-.detin{padding:0 10px 10px 10px;color:#c9d8e8;font-size:14px}
+.det{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.item.open .det{max-height:360px}
+.detin{padding:0 11px 11px;color:#c9d8e8;font-size:14px}
 .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
 .tag{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:#081829;border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:#bcd3ea}
-.note{margin-top:7px;padding:6px 8px;border-radius:6px;background:rgba(143,193,240,.1);border-left:3px solid #8fc1f0;font-size:13.5px}
-.extra{font-size:11px;color:#8fc1f0;border:1px solid #2d5a86;border-radius:5px;padding:0 5px;margin-left:6px;font-weight:500;vertical-align:1px}
-
-.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px;align-items:start}
-.col{border:1px solid var(--line);border-radius:12px;background:var(--panel2);overflow:hidden}
-.colhead{padding:10px 14px;font-weight:700;font-size:17px;display:flex;justify-content:space-between}
-.col.yes .colhead{background:rgba(63,191,111,.22);color:#9fe6b8;border-bottom:2px solid var(--yes)}
-.col.maybe .colhead{background:rgba(230,185,60,.2);color:#f3dfa0;border-bottom:2px solid var(--maybe)}
-.col.no .colhead{background:rgba(224,85,85,.2);color:#f3a9a9;border-bottom:2px solid var(--no)}
-.col .grid{grid-template-columns:1fr}
-.col .lay{color:var(--muted);font-weight:400;font-size:12px}
 .empty{padding:18px;color:var(--muted);text-align:center}
-.noresults{display:none;margin-top:24px;text-align:center;color:var(--muted)}
-footer{margin-top:30px;color:var(--muted);font-size:13px;text-align:center}
-.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:#1f6fb2;color:#fff;padding:9px 16px;border-radius:9px;opacity:0;transition:.25s;pointer-events:none;z-index:20}
+.noresults{display:none;margin-top:18px;text-align:center;color:var(--muted)}
+
+/* prices */
+.prices{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;perspective:1400px}
+.flip{height:330px;cursor:pointer;perspective:1200px;outline:none}
+.flipin{position:relative;width:100%;height:100%;transition:transform .8s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.spin .flipin{animation:spin360 .9s cubic-bezier(.2,.8,.2,1)}
+.flip.turned .flipin{transform:rotateY(180deg)}
+@keyframes spin360{0%{transform:rotateY(0)}100%{transform:rotateY(360deg)}}
+.face{position:absolute;inset:0;border-radius:18px;border:1px solid var(--line);backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;padding:20px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.3)}
+.front{background:linear-gradient(160deg,#1a4574,#102c4c 70%)}
+.back{background:linear-gradient(160deg,#2a2358,#14365b 75%);transform:rotateY(180deg)}
+.face .ico{width:64px;height:64px;border-radius:16px;display:grid;place-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);margin-bottom:16px}
+.face .ico svg{width:38px;height:38px;stroke:#9fd0ff;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.face h3{margin:0 0 4px;font-size:20px}
+.face .kind{color:var(--muted);font-size:14px}
+.face .cost{margin-top:auto;font-size:22px;font-weight:700}
+.face .soon{display:inline-block;margin-top:8px;align-self:flex-start;font-size:12.5px;color:#f3dfa0;border:1px solid rgba(230,185,60,.5);background:var(--maybe-bg);border-radius:999px;padding:2px 10px}
+.face .tip{margin-top:10px;color:var(--muted);font-size:12.5px}
+.back p{color:#d6e2ef;margin:8px 0}
+.flip:hover .flipin{filter:brightness(1.06)}
+.flip:focus-visible .face{box-shadow:0 0 0 3px var(--accent)}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.art{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--panel2);cursor:pointer;aspect-ratio:4/5;transition:transform .25s,box-shadow .25s}
+.art:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(0,0,0,.35)}
+.art .ph{position:absolute;inset:0;display:grid;place-items:center}
+.art .ph svg{width:54px;height:54px;stroke:rgba(255,255,255,.55);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.art .cap{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 12px;background:linear-gradient(180deg,transparent,rgba(5,14,26,.85));display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
+.art .cap b{font-size:15px}
+.art .cap span{font-size:12.5px;color:#c9d8e8;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:1px 8px}
+.g1{background:linear-gradient(150deg,#234e82,#142f52)} .g2{background:linear-gradient(150deg,#3a3a78,#172a50)}
+.g3{background:linear-gradient(150deg,#1f5d6b,#122f4c)} .g4{background:linear-gradient(150deg,#4a356f,#16294d)}
+.g5{background:linear-gradient(150deg,#28527a,#1a2c4a)} .g6{background:linear-gradient(150deg,#2f4a6e,#1d3150)}
+
+.lightbox{position:fixed;inset:0;background:rgba(4,10,20,.82);display:none;align-items:center;justify-content:center;z-index:50;padding:20px;backdrop-filter:blur(4px)}
+.lightbox.on{display:flex}
+.lbbox{width:min(520px,100%);border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--panel2);position:relative}
+.lbimg{aspect-ratio:4/5;max-height:70vh;display:grid;place-items:center;width:100%}
+.lbimg svg{width:80px;height:80px;stroke:rgba(255,255,255,.6);fill:none;stroke-width:1.4}
+.lbcap{padding:14px 16px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.lbcap small{display:block;color:var(--muted)}
+.lbclose{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.35);cursor:pointer;font-size:18px}
+.lbnav{position:absolute;top:45%;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.35);cursor:pointer;font-size:20px}
+.lbprev{left:10px} .lbnext{right:10px}
+
+/* contacts */
+.contacts{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
+.panel{background:rgba(16,44,76,.75);border:1px solid var(--line);border-radius:16px;padding:20px}
+.panel h3{margin:0 0 10px;font-size:19px}
+.tg{display:flex;align-items:center;gap:14px;padding:14px;border-radius:14px;background:linear-gradient(135deg,#1b4f80,#14365b);border:1px solid var(--line)}
+.tg .logo{width:52px;height:52px;border-radius:50%;background:#2aabee;display:grid;place-items:center;flex:none}
+.tg .logo svg{width:28px;height:28px;fill:#fff}
+.tg b{font-size:18px}
+.tg small{display:block;color:var(--muted)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btn.link{display:inline-flex;align-items:center;text-decoration:none}
+.slot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;border:1px dashed #2d5a86;border-radius:12px;color:var(--muted);margin-top:8px}
+.slot b{color:#c9d8e8;font-weight:600}
+.note{margin-top:14px;padding:12px 14px;border-radius:12px;background:rgba(143,193,240,.1);border-left:3px solid #8fc1f0;color:#d6e2ef}
+
+footer{margin-top:40px;color:var(--muted);font-size:13px;text-align:center}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:#1f6fb2;color:#fff;padding:9px 16px;border-radius:9px;opacity:0;transition:.25s;pointer-events:none;z-index:60}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:12px;max-width:640px;width:calc(100% - 24px)}
 dialog textarea{width:100%;height:320px;background:#081829;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+
+@media (max-width:980px){
+  .prices{grid-template-columns:repeat(2,1fr)}
+}
 @media (max-width:820px){
   .cols{grid-template-columns:1fr}
-  .artist h1{font-size:22px}
-  .price{text-align:left}
-  .lhead .lc{margin-left:0}
+  .gallery{grid-template-columns:repeat(2,1fr)}
+  .contacts{grid-template-columns:1fr}
+  .hero .price{margin-left:0}
 }
-@media (max-width:480px){
-  .wrap{padding:10px 8px 50px}
-  header.top{padding:14px 12px}
-  .grid{grid-template-columns:1fr;padding:8px}
-  .seg button{padding:7px 9px;font-size:14px}
+@media (max-width:560px){
+  .art .cap{flex-direction:column;align-items:flex-start;gap:4px;padding:22px 10px 9px}
+  .art .cap b{font-size:13.5px}
+  .art .ph svg{width:38px;height:38px}
+  .wrap{padding:0 10px 50px}
+  .hero{padding-top:22px}
+  .hero h1{font-size:26px}
+  .avatar{width:66px;height:66px;font-size:28px}
+  .tabsin{grid-template-columns:repeat(2,1fr)}
+  .tab{padding:9px 6px;font-size:14px}
+  .prices{grid-template-columns:1fr}
+  .flip{height:290px}
+  .gallery{gap:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition-duration:.01ms!important;animation-duration:.01ms!important}
 }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="top">
-    <div class="artist">
-      <div>
-        <h1>KET <span class="handle">(@Lolya_chan)</span></h1>
-        <div class="sub">Список для заказов: что беру, что обсуждаю, что не рисую. Слои идут по айсбергу фетишей, от массовых к запрещённым.</div>
-      </div>
-      <div class="price"><b>от 2 000 ₽</b><span>раньше было от 1 000 ₽</span></div>
+  <header class="hero">
+    <div class="avatar" aria-hidden="true">K</div>
+    <div>
+      <h1>KET <span>(@Lolya_chan)</span></h1>
+      <div class="tagline">Иллюстрации на заказ. Открыта к фандомам и новым идеям.</div>
     </div>
-    <div class="counts">
-      <div class="count yes"><span>Берёт / Yes</span><b id="c-yes">0</b></div>
-      <div class="count maybe"><span>По ситуации / Maybe</span><b id="c-maybe">0</b></div>
-      <div class="count no"><span>Не берёт / No</span><b id="c-no">0</b></div>
-    </div>
-    <div class="info">
-      <div>Открыта к фандомам и любым идеям, которых нет в стоп-листе.</div>
-      <div>Полного списка тегов нет, поэтому спрашивайте в личке.</div>
-      <div>Фото- и видеореференсы можно прислать на согласование.</div>
-      <div>Если темы нет в списке, это не отказ: напишите, и я отвечу.</div>
-    </div>
+    <div class="price"><b>от 2 000 ₽</b><small>точную цену уточняйте в ЛС</small></div>
   </header>
 
-  <div class="toolbar">
-    <div class="row">
-      <div class="seg" id="viewSeg">
-        <button data-view="layers" class="on">По слоям айсберга</button>
-        <button data-view="flist">Как F-List</button>
-      </div>
+  <nav class="tabs" aria-label="Разделы">
+    <div class="tabsin">
+      <button class="tab on" data-page="list">Лист<small>что рисую / не рисую</small></button>
+      <button class="tab" data-page="prices">Прайсы<small>тарифы</small></button>
+      <button class="tab" data-page="works">Примеры работ<small>портфолио</small></button>
+      <button class="tab" data-page="contacts">Контакты<small>как связаться</small></button>
+    </div>
+  </nav>
+
+  <!-- ЛИСТ -->
+  <section class="page on" id="page-list">
+    <h2 class="sect-title">Что рисую и что нет</h2>
+    <p class="sect-sub">Нажмите на пункт, чтобы прочитать пояснение. Если вашей темы нет в списке, это не отказ: просто спросите.</p>
+    <div class="infogrid">
+      <div class="info"><b>Цена от 2 000 ₽</b>Раньше было от 1 000 ₽.</div>
+      <div class="info"><b>Фандомы и идеи</b>Можно предлагать любые сюжеты, которых нет в списке «Не рисую».</div>
+      <div class="info"><b>Референсы</b>Фото и видео можно прислать на согласование.</div>
+      <div class="info"><b>Вопросы</b>Полного списка тегов нет, поэтому спрашивайте в личке.</div>
+    </div>
+    <div class="tools">
       <div class="seg" id="filterSeg">
         <button data-f="all" class="on">Все</button>
-        <button data-f="yes" class="f-yes">Рисует (Yes)</button>
+        <button data-f="yes" class="f-yes">Рисую (Yes)</button>
         <button data-f="maybe" class="f-maybe">По ситуации (Maybe)</button>
-        <button data-f="no" class="f-no">Не берёт (No)</button>
+        <button data-f="no" class="f-no">Не рисую (No)</button>
       </div>
-      <input class="search" id="search" type="search" placeholder="Поиск: название, тег или описание" autocomplete="off">
-    </div>
-    <div class="row">
+      <input class="search" id="search" type="search" placeholder="Поиск по названию или тегу" autocomplete="off">
+      <button class="btn primary" id="copyBtn">Скопировать список</button>
       <label class="switch"><input type="checkbox" id="editToggle"> Режим художника</label>
       <button class="btn editonly" id="resetBtn">Сбросить</button>
-      <button class="btn primary" id="copyBtn">Скопировать сводку для заказчика</button>
-      <button class="btn" id="expandBtn">Раскрыть все описания</button>
     </div>
-    <div class="editbar">Режим художника включён. Нажмите на статус темы, и он сменится по кругу: Рисует → По ситуации → Не берёт. Правки хранятся только в этом браузере.</div>
-  </div>
+    <div class="editbar">Режим художника включён. Нажмите на статус пункта, и он сменится по кругу: Рисую → По ситуации → Не рисую. Правки хранятся только в этом браузере.</div>
+    <div class="cols" id="cols"></div>
+    <div class="noresults" id="noresults">Ничего не нашлось. Попробуйте другое слово или спросите в ЛС.</div>
+  </section>
 
-  <main id="main"></main>
-  <div class="noresults" id="noresults">Ничего не нашлось. Попробуйте другое слово или спросите в личке.</div>
-  <footer>KET (@Lolya_chan) · список собран по переписке, 25.12.2026</footer>
+  <!-- ПРАЙСЫ -->
+  <section class="page" id="page-prices">
+    <h2 class="sect-title">Прайсы</h2>
+    <p class="sect-sub">Тарифы скоро появятся. Нажмите на карточку, и она перевернётся.</p>
+    <div class="prices" id="prices"></div>
+  </section>
+
+  <!-- РАБОТЫ -->
+  <section class="page" id="page-works">
+    <h2 class="sect-title">Примеры работ</h2>
+    <p class="sect-sub">Здесь будут арты. Пока стоят пустые места под них.</p>
+    <div class="tools">
+      <div class="seg" id="galSeg">
+        <button data-g="all" class="on">Все</button>
+        <button data-g="Персонажи">Персонажи</button>
+        <button data-g="Сцены">Сцены</button>
+        <button data-g="Скетчи">Скетчи</button>
+      </div>
+    </div>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <!-- КОНТАКТЫ -->
+  <section class="page" id="page-contacts">
+    <h2 class="sect-title">Контакты</h2>
+    <p class="sect-sub">Заказы и вопросы принимаю в Telegram.</p>
+    <div class="contacts">
+      <div class="panel">
+        <h3>Telegram</h3>
+        <div class="tg">
+          <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1.1-1 .2-1.5L20.5 2.8c.9-.3 1.6.2 1.4 1.5z"/></svg></div>
+          <div><b>@Lolya_chan</b><small>KET, личные сообщения</small></div>
+        </div>
+        <div class="btns">
+          <a class="btn primary link" href="https://t.me/Lolya_chan" target="_blank" rel="noopener">Написать в Telegram</a>
+          <button class="btn" id="copyNick">Скопировать ник</button>
+        </div>
+        <div class="note">Не уверены в теме — просто спросите в ЛС. Референсы (фото или видео) можно прислать туда же на согласование.</div>
+      </div>
+      <div class="panel">
+        <h3>Канал</h3>
+        <div class="slot"><b>Порисульки Кет</b><span>канал с артами</span></div>
+        <h3 style="margin-top:20px">Другие соцсети</h3>
+        <div class="slot"><b>Слот под соцсеть</b><span>скоро</span></div>
+        <div class="slot"><b>Слот под соцсеть</b><span>скоро</span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>KET (@Lolya_chan)</footer>
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+  <div class="lbbox">
+    <button class="lbclose" id="lbClose" aria-label="Закрыть">×</button>
+    <button class="lbnav lbprev" id="lbPrev" aria-label="Предыдущая">‹</button>
+    <button class="lbnav lbnext" id="lbNext" aria-label="Следующая">›</button>
+    <div class="lbimg" id="lbImg"></div>
+    <div class="lbcap"><div><b id="lbTitle"></b><small id="lbCat"></small></div><span style="color:var(--muted);font-size:13px">Арт появится позже</span></div>
+  </div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -180,205 +312,233 @@ dialog textarea{width:100%;height:320px;background:#081829;color:var(--text);bor
 </dialog>
 
 <script>
-const DATA = {"layers": [{"n": 1, "num": "Уровень 1", "name": "Верхушка — мягкие и массовые фетиши", "pct": "85–100% NSFW-художников", "accent": "38BDF8", "desc": "Массовые фетиши на одежду, аксессуары и мягкий флирт. Почти каждый художник принимает эти заказы без доплат и публикует их на площадках."}, {"n": 2, "num": "Уровень 2", "name": "Поверхность — популярные кинки и лёгкий БДСМ", "pct": "65–85% художников", "accent": "0284C7", "desc": "Распространённые кинки, лёгкие БДСМ-практики и ролевые сценарии. Большинство NSFW-художников включает эту категорию в стандартный прайс-лист."}, {"n": 3, "num": "Уровень 3", "name": "Под водой — нишевые фетиши и фантазийные кинки", "pct": "35–60% художников", "accent": "1D4ED8", "desc": "Выраженные нишевые и фантазийные фетиши. Часть художников принимает эти заказы с доплатой, другая часть вносит их в список отказов."}, {"n": 4, "num": "Уровень 4", "name": "Глубина — узкопрофильные фетиши", "pct": "15–35% художников", "accent": "1E3A8A", "desc": "Специализированные фетиши со сложной трансформацией тела или редкими ролевыми темами. Заказы принимают профильные авторы с опытом в этой нише."}, {"n": 5, "num": "Уровень 5", "name": "Бездна — редкие и жёсткие фетиши", "pct": "менее 10–15% художников", "accent": "312E81", "desc": "Редкие и интенсивные фетиши. Большинство художников отказывает в таких заказах; их берут узкопрофильные авторы."}, {"n": 6, "num": "Уровень 6", "name": "Дно — жёсткий список отказов большинства художников", "pct": "единичные профильные авторы", "accent": "1E293B", "desc": "Экстремальные фетиши, которые входят в постоянный список отказов большинства художников. Многие площадки скрывают или блокируют эти теги."}, {"n": 7, "num": "Уровень 7", "name": "Под дном — запрещённые и нелегальные категории", "pct": "0% — запрещено законом, площадками и платёжными системами", "accent": "020617", "desc": "Категории с полным запретом. Художники не принимают такие заказы. Закон, площадки и платёжные системы блокируют аккаунты за подобный контент."}], "items": [{"id": "l1-0", "layer": 1, "name": "Нижнее бельё", "tags": ["lingerie", "underwear", "bra", "panties"], "desc": "Фетиш на комплекты нижнего белья, кружево и силуэт персонажа.", "status": "yes", "note": ""}, {"id": "l1-1", "layer": 1, "name": "Чулки и подвязки", "tags": ["stockings", "thighhighs", "garter_belt"], "desc": "Фетиш на чулки, гольфы выше колена и пояса с подвязками.", "status": "yes", "note": ""}, {"id": "l1-2", "layer": 1, "name": "Колготки и нейлон", "tags": ["pantyhose", "nylon"], "desc": "Фетиш на полупрозрачные колготки и гладкую нейлоновую ткань.", "status": "yes", "note": ""}, {"id": "l1-3", "layer": 1, "name": "Одежда и чулки в сетку", "tags": ["fishnets"], "desc": "Фетиш на сетчатые чулки, колготки и топы в образе персонажа.", "status": "yes", "note": ""}, {"id": "l1-4", "layer": 1, "name": "Носки", "tags": ["socks", "knee_socks"], "desc": "Фетиш на носки и гольфы как акцентный элемент образа.", "status": "yes", "note": ""}, {"id": "l1-5", "layer": 1, "name": "Униформа и ролевые костюмы", "tags": ["uniform", "maid", "nurse", "office_lady"], "desc": "Фетиш на служебную, медицинскую, деловую форму и костюм горничной.", "status": "yes", "note": ""}, {"id": "l1-6", "layer": 1, "name": "Ошейники и чокеры", "tags": ["collar", "choker"], "desc": "Фетиш на шейные аксессуары как символ привязанности или стиля.", "status": "yes", "note": ""}, {"id": "l1-7", "layer": 1, "name": "Корсеты", "tags": ["corset"], "desc": "Фетиш на утягивающие корсеты и подчёркнутую линию талии.", "status": "yes", "note": ""}, {"id": "l1-8", "layer": 1, "name": "Каблуки и обувь", "tags": ["high_heels", "boots"], "desc": "Фетиш на туфли на высоком каблуке, ботфорты и сапоги.", "status": "yes", "note": ""}, {"id": "l1-9", "layer": 1, "name": "Очки", "tags": ["glasses"], "desc": "Фетиш на очки как элемент привлекательного образа персонажа.", "status": "yes", "note": ""}, {"id": "l1-10", "layer": 1, "name": "Перчатки", "tags": ["gloves", "opera_gloves"], "desc": "Фетиш на длинные, кружевные или кожаные перчатки.", "status": "yes", "note": ""}, {"id": "l1-11", "layer": 1, "name": "Костюмы зайчика", "tags": ["bunny_girl", "playboy_bunny"], "desc": "Фетиш на классический костюм зайчика с ушками и боди.", "status": "yes", "note": ""}, {"id": "l1-12", "layer": 1, "name": "Стриптиз и дразнение", "tags": ["strip_tease", "teasing"], "desc": "Фетиш на поэтапное снятие одежды и игровой флирт.", "status": "yes", "note": ""}, {"id": "l1-13", "layer": 1, "name": "Облегающие костюмы", "tags": ["bodysuit", "catsuit", "spandex"], "desc": "Фетиш на плотно облегающую одежду, которая повторяет контуры тела.", "status": "yes", "note": ""}, {"id": "l1-14", "layer": 1, "name": "Купальники", "tags": ["swimsuit", "microbikini"], "desc": "Фетиш на открытые купальники и минималистичные пляжные образы.", "status": "yes", "note": ""}, {"id": "l1-15", "layer": 1, "name": "Мягкий пинап и подглядывание", "tags": ["pinup", "peeking"], "desc": "Фетиш на кокетливые пинап-позы и лёгкий эффект случайного взгляда.", "status": "yes", "note": ""}, {"id": "l1-16", "layer": 1, "name": "Повреждённая одежда", "tags": ["clothing_damage", "ripped_clothes"], "desc": "Фетиш на порванную или расстёгнутую одежду в ходе сцены.", "status": "yes", "note": ""}, {"id": "l1-17", "layer": 1, "name": "Фетиш на похвалу", "tags": ["praise_kink"], "desc": "Фетиш на вербальное одобрение и ласковую похвалу в адрес персонажа.", "status": "yes", "note": ""}, {"id": "l2-0", "layer": 2, "name": "Лёгкий БДСМ и доминация", "tags": ["soft_bdsm", "femdom", "maledom", "dom_sub"], "desc": "Категория описывает добровольное распределение ролей доминанта и сабмиссива.", "status": "yes", "note": ""}, {"id": "l2-1", "layer": 2, "name": "Шибари и связывание", "tags": ["shibari", "bondage", "rope"], "desc": "Фетиш на эстетичное связывание верёвками без причинения вреда.", "status": "yes", "note": ""}, {"id": "l2-2", "layer": 2, "name": "Порка", "tags": ["spanking"], "desc": "Фетиш на лёгкие шлепки и следы от них в игровой сцене.", "status": "yes", "note": ""}, {"id": "l2-3", "layer": 2, "name": "Повязки, кляпы и наручники", "tags": ["blindfold", "gag", "cuffs"], "desc": "Фетиш на мягкие ограничители зрения, речи и движений.", "status": "yes", "note": ""}, {"id": "l2-4", "layer": 2, "name": "Поводок и пет-плей", "tags": ["leash", "pet_play", "puppy_play"], "desc": "Фетиш на ролевую игру в питомца с поводком и ошейником.", "status": "yes", "note": ""}, {"id": "l2-5", "layer": 2, "name": "Кожа", "tags": ["leather"], "desc": "Фетиш на кожаную одежду, ремни и портупеи.", "status": "yes", "note": ""}, {"id": "l2-6", "layer": 2, "name": "Укусы и царапины", "tags": ["biting", "scratching"], "desc": "Фетиш на лёгкие укусы и неглубокие следы на коже.", "status": "yes", "note": ""}, {"id": "l2-7", "layer": 2, "name": "Ахегао", "tags": ["ahegao"], "desc": "Стилизованное выражение лица с закатыванием глаз в аниме-иллюстрациях.", "status": "yes", "note": ""}, {"id": "l2-8", "layer": 2, "name": "Фембои и кроссдрессинг", "tags": ["femboy", "crossdressing", "sissification"], "desc": "Фетиш на женственные образы мужских персонажей и переодевание.", "status": "yes", "note": ""}, {"id": "l2-9", "layer": 2, "name": "Смена пола", "tags": ["genderbender", "rule_63"], "desc": "Фетиш на изображение персонажа в противоположном поле.", "status": "yes", "note": ""}, {"id": "l2-10", "layer": 2, "name": "Ролевые игры и диалоги", "tags": ["roleplay", "dirty_talking"], "desc": "Фетиш на сюжетные роли и откровенные реплики в иллюстрации.", "status": "yes", "note": ""}, {"id": "l2-11", "layer": 2, "name": "Вербальное унижение", "tags": ["degradation", "humiliation"], "desc": "Фетиш на добровольное словесное подчинение и насмешки в ролевой сцене.", "status": "yes", "note": ""}, {"id": "l2-12", "layer": 2, "name": "Поклонение телу и мышцам", "tags": ["body_worship", "thigh_worship", "abs_worship", "muscle_worship"], "desc": "Фетиш на восхищение отдельными частями тела и развитой мускулатурой.", "status": "yes", "note": ""}, {"id": "l2-13", "layer": 2, "name": "Одетый и раздетый", "tags": ["cfnm", "cmnf", "clothed_sex"], "desc": "Фетиш на контраст между полностью одетым и обнажённым персонажем.", "status": "yes", "note": ""}, {"id": "l2-14", "layer": 2, "name": "Влажные и масляные сцены", "tags": ["wet_and_messy", "wam", "oil_play"], "desc": "Фетиш на блеск масла, воды или крема на коже персонажа.", "status": "yes", "note": ""}, {"id": "l2-15", "layer": 2, "name": "Сцены перед зеркалом", "tags": ["mirror_sex"], "desc": "Фетиш на наблюдение за собой и партнёром в отражении зеркала.", "status": "yes", "note": ""}, {"id": "l2-16", "layer": 2, "name": "Секс-игрушки и страпоны", "tags": ["sex_toys", "strap_on", "vibrator"], "desc": "Категория включает вибраторы, страпоны и другие аксессуары.", "status": "yes", "note": ""}, {"id": "l2-17", "layer": 2, "name": "Пеггинг", "tags": ["pegging"], "desc": "Фетиш на доминацию с использованием страпона со стороны партнёрши.", "status": "yes", "note": ""}, {"id": "l2-18", "layer": 2, "name": "Эксгибиционизм и публика", "tags": ["exhibitionism", "public"], "desc": "Фетиш на демонстрацию тела или сцены в общественных местах.", "status": "yes", "note": ""}, {"id": "l2-19", "layer": 2, "name": "Вуайеризм", "tags": ["voyeurism"], "desc": "Фетиш на тайное наблюдение за интимной сценой.", "status": "yes", "note": ""}, {"id": "l2-20", "layer": 2, "name": "Куколд и куквин", "tags": ["cuckolding", "cuckquean"], "desc": "Фетиш на наблюдение за интимной связью партнёра с третьим лицом.", "status": "yes", "note": ""}, {"id": "l2-21", "layer": 2, "name": "Финансовое доминирование", "tags": ["findom"], "desc": "Фетиш на добровольную передачу денег или подарков доминанту.", "status": "yes", "note": ""}, {"id": "l2-22", "layer": 2, "name": "Яндере и собственничество", "tags": ["yandere", "possessiveness"], "desc": "Фетиш на навязчивую ревность и гипертрофированную привязанность персонажа.", "status": "yes", "note": ""}, {"id": "l2-23", "layer": 2, "name": "Групповые сцены", "tags": ["threesome", "orgy", "gangbang"], "desc": "Категория описывает интимные заказы с тремя и более персонажами.", "status": "yes", "note": ""}, {"id": "l2-24", "layer": 2, "name": "Надписи на теле", "tags": ["body_writing"], "desc": "Фетиш на маркерные надписи, метки и рисунки на коже.", "status": "yes", "note": ""}, {"id": "l2-25", "layer": 2, "name": "Слюна", "tags": ["saliva"], "desc": "Фетиш на акцентный блеск слюны при поцелуях и близком контакте.", "status": "yes", "note": ""}, {"id": "l2-26", "layer": 2, "name": "Волосы на теле и бритьё", "tags": ["body_hair", "pubic_hair", "shaving"], "desc": "Фетиш на естественный волосяной покров или сам процесс бритья.", "status": "yes", "note": ""}, {"id": "x-fluids", "layer": 2, "name": "Обилие жидкостей", "tags": ["excessive_cum", "cum_flood", "cum_pool", "excessive_fluids"], "desc": "Сцена с нереалистично большим объёмом жидкостей, вплоть до лужи или затопленной комнаты.", "status": "yes", "note": "Алена прямо одобрила эту тему.", "extra": true}, {"id": "l3-0", "layer": 3, "name": "Латекс и резина", "tags": ["latex", "pvc", "vinyl", "rubber"], "desc": "Фетиш на глянцевый латекс, винил и полностью закрытые резиновые костюмы.", "status": "yes", "note": ""}, {"id": "l3-1", "layer": 3, "name": "Гипноз и контроль разума", "tags": ["hypnosis", "mind_control"], "desc": "Фантазийный фетиш на транс, спирали в глазах и подчинение воли.", "status": "yes", "note": ""}, {"id": "l3-2", "layer": 3, "name": "Трансформация", "tags": ["transformation", "tf", "tg_tf"], "desc": "Фетиш на превращение тела, вида или пола персонажа.", "status": "yes", "note": ""}, {"id": "l3-3", "layer": 3, "name": "Щупальца", "tags": ["tentacles"], "desc": "Фантазийный фетиш на контакт персонажа с гибкими щупальцами.", "status": "yes", "note": ""}, {"id": "l3-4", "layer": 3, "name": "Футанари", "tags": ["futanari", "hermaphrodite"], "desc": "Фетиш на персонажей с женской внешностью и смешанной анатомией.", "status": "yes", "note": ""}, {"id": "l3-5", "layer": 3, "name": "Разница в росте, макро и микро", "tags": ["height_difference", "size_difference", "macro", "micro", "giant", "giantess", "shrinking"], "desc": "Фетиш на сильный контраст роста, гигантов, гигантесс и уменьшение персонажей.", "status": "yes", "note": ""}, {"id": "l3-6", "layer": 3, "name": "Футфетиш", "tags": ["foot_fetish", "soles", "toes", "footjob"], "desc": "Фетиш на ступни, подошвы, пальцы ног и стимуляцию ногами.", "status": "yes", "note": ""}, {"id": "l3-7", "layer": 3, "name": "Лапы", "tags": ["paw_play"], "desc": "Фетиш на звериные лапы и подушечки лап у антропоморфных персонажей.", "status": "yes", "note": ""}, {"id": "l3-8", "layer": 3, "name": "Подмышки", "tags": ["armpits"], "desc": "Фетиш на подмышки как самостоятельный объект внимания в композиции.", "status": "yes", "note": ""}, {"id": "l3-9", "layer": 3, "name": "Пот и телесный запах", "tags": ["sweat", "natural_musk"], "desc": "Фетиш на капли пота и акцент на естественном запахе тела.", "status": "yes", "note": ""}, {"id": "l3-10", "layer": 3, "name": "Щекотка", "tags": ["tickling"], "desc": "Фетиш на щекотку как игровую форму контроля над персонажем.", "status": "yes", "note": ""}, {"id": "l3-11", "layer": 3, "name": "Фуд-плей", "tags": ["food_play", "nyotaimori"], "desc": "Фетиш на использование еды, напитков или сервировки на теле персонажа.", "status": "yes", "note": ""}, {"id": "l3-12", "layer": 3, "name": "Афродизиаки и зелья", "tags": ["aphrodisiacs", "potions"], "desc": "Фантазийный фетиш на магические эликсиры, которые усиливают влечение.", "status": "yes", "note": ""}, {"id": "l3-13", "layer": 3, "name": "Гибкость и акробатика", "tags": ["contortionism"], "desc": "Фетиш на экстремальную гибкость тела и сложные акробатические позы.", "status": "yes", "note": ""}, {"id": "l3-14", "layer": 3, "name": "Застревание", "tags": ["stuckage", "wall_stuck"], "desc": "Фетиш на сюжеты, где персонаж застревает в проёме или стене.", "status": "yes", "note": ""}, {"id": "l3-15", "layer": 3, "name": "Узел и гон", "tags": ["knotting", "heat_rut", "marking"], "desc": "Фантазийные антропоморфные теги на физиологию гона и постановку меток.", "status": "yes", "note": ""}, {"id": "l3-16", "layer": 3, "name": "Разница в возрасте среди взрослых", "tags": ["age_difference", "milf", "dilf"], "desc": "Фетиш на заметную разницу в возрасте между взрослыми персонажами.", "status": "no", "note": "Алена не рисует разницу в возрасте, даже если оба персонажа взрослые."}, {"id": "l3-17", "layer": 3, "name": "Развращение", "tags": ["corruption"], "desc": "Сюжетный фетиш на постепенную смену нрава и образа персонажа.", "status": "yes", "note": ""}, {"id": "l3-18", "layer": 3, "name": "Воск и лёд", "tags": ["wax_play", "temperature_play", "ice_play"], "desc": "Фетиш на температурные контрасты с помощью тёплого воска или льда.", "status": "yes", "note": ""}, {"id": "l3-19", "layer": 3, "name": "Курение", "tags": ["smoking"], "desc": "Фетиш на образ персонажа с сигаретой, мундштуком или дымом.", "status": "yes", "note": ""}, {"id": "l3-20", "layer": 3, "name": "Резиновые и эластичные тела", "tags": ["elasticity", "toon_physics"], "desc": "Фетиш на неестественное растяжение тела по законам мультипликации.", "status": "yes", "note": ""}, {"id": "l3-21", "layer": 3, "name": "Оргазмическая депривация", "tags": ["orgasm_denial", "edging", "chastity", "chastity_cage"], "desc": "Фетиш на отсрочку разрядки и ношение клетки или пояса верности.", "status": "yes", "note": ""}, {"id": "l3-22", "layer": 3, "name": "Дистанционный вибратор", "tags": ["remote_vibrator"], "desc": "Фетиш на скрытую игрушку с управлением на расстоянии.", "status": "yes", "note": ""}, {"id": "l3-23", "layer": 3, "name": "Сенсорные практики", "tags": ["sensory_play"], "desc": "Фетиш на контрастные прикосновения перьями, тканью и фактурами.", "status": "yes", "note": ""}, {"id": "l3-24", "layer": 3, "name": "Подвешивание в верёвках", "tags": ["suspension_bondage"], "desc": "Фетиш на сложное верёвочное связывание с поднятием персонажа в воздух.", "status": "yes", "note": ""}, {"id": "l3-25", "layer": 3, "name": "Фейсситтинг и прижатие", "tags": ["facesitting", "smothering", "breast_smothering"], "desc": "Фетиш на доминацию весом тела и плотное прижатие партнёра.", "status": "yes", "note": ""}, {"id": "l3-26", "layer": 3, "name": "Гиперстимуляция", "tags": ["overstimulation", "forced_orgasm"], "desc": "Фетиш на продолжительную стимуляцию сверх обычного порога чувствительности.", "status": "yes", "note": ""}, {"id": "l3-27", "layer": 3, "name": "Двойное и тройное проникновение", "tags": ["double_penetration", "triple_penetration"], "desc": "Категория описывает одновременный контакт с несколькими партнёрами или игрушками.", "status": "yes", "note": ""}, {"id": "l3-28", "layer": 3, "name": "Фроттинг и докинг", "tags": ["frotting", "docking"], "desc": "Фетиш на взаимную стимуляцию без классического проникновения.", "status": "yes", "note": ""}, {"id": "l3-29", "layer": 3, "name": "Римминг", "tags": ["rimming"], "desc": "Нишевый тег на оральную стимуляцию анальной зоны.", "status": "yes", "note": ""}, {"id": "l3-30", "layer": 3, "name": "Сквирт и множественные оргазмы", "tags": ["squirting", "multiple_orgasms"], "desc": "Фетиш на интенсивную реакцию и серию последовательных разрядок.", "status": "yes", "note": ""}, {"id": "l3-31", "layer": 3, "name": "Доение и секс-машины", "tags": ["milking", "milking_machine", "sex_machine"], "desc": "Фетиш на механическую стимуляцию и сцены со специальными аппаратами.", "status": "yes", "note": ""}, {"id": "l3-32", "layer": 3, "name": "Рентген-вид", "tags": ["x_ray", "internal_view"], "desc": "Стилизованный приём, который показывает внутреннюю анатомию поверх контура тела.", "status": "yes", "note": ""}, {"id": "l3-33", "layer": 3, "name": "Обмен телами и одержимость", "tags": ["body_swap", "possession"], "desc": "Фантазийный фетиш на переселение сознания в чужое тело.", "status": "yes", "note": ""}, {"id": "l3-34", "layer": 3, "name": "Рост мышц и частей тела", "tags": ["muscle_growth", "ass_expansion", "cock_growth"], "desc": "Фетиш на стремительное увеличение мышц или отдельных частей тела.", "status": "yes", "note": ""}, {"id": "l3-35", "layer": 3, "name": "Свободный доступ", "tags": ["free_use"], "desc": "Фантазийный сюжетный кинк на полное согласие в повседневной обстановке.", "status": "yes", "note": ""}, {"id": "l3-36", "layer": 3, "name": "Глорихол", "tags": ["gloryhole"], "desc": "Фетиш на анонимный интимный контакт через отверстие в перегородке.", "status": "yes", "note": ""}, {"id": "l3-37", "layer": 3, "name": "Лёгкий вампиризм", "tags": ["vampirism", "blood_drinking"], "desc": "Романтизированный вампирский фетиш на клыки и символический укус в шею.", "status": "yes", "note": ""}, {"id": "l3-38", "layer": 3, "name": "Крылья и хвосты", "tags": ["wing_fetish", "tail_sex"], "desc": "Фетиш на чувствительные крылья и активное участие хвоста в сцене.", "status": "yes", "note": ""}, {"id": "l4-0", "layer": 4, "name": "Инфляция и надувание", "tags": ["inflation", "belly_inflation", "air_inflation"], "desc": "Фетиш на неестественное надувание живота или всего тела воздухом.", "status": "yes", "note": ""}, {"id": "l4-1", "layer": 4, "name": "Ягодная и жидкостная инфляция", "tags": ["blueberry_inflation", "liquid_inflation", "cum_inflation"], "desc": "Фетиш на раздувание тела жидкостью или превращение в круглую ягоду.", "status": "yes", "note": ""}, {"id": "l4-2", "layer": 4, "name": "Надувные игрушки и пултои", "tags": ["inflatables", "pooltoy_tf"], "desc": "Фетиш на виниловые надувные фигуры и превращение персонажа в пултой.", "status": "yes", "note": ""}, {"id": "l4-3", "layer": 4, "name": "Набор веса и фидеризм", "tags": ["weight_gain", "fat_fetish", "bbw", "feederism", "stuffing"], "desc": "Фетиш на крупные формы, переедание и процесс набора массы тела.", "status": "yes", "note": ""}, {"id": "l4-4", "layer": 4, "name": "Рост и увеличение от еды", "tags": ["growth", "expansion", "food_growth"], "desc": "Фетиш на увеличение размеров и роста персонажа после употребления еды или зелий.", "status": "yes", "note": ""}, {"id": "l4-5", "layer": 4, "name": "Окаменение и статуи", "tags": ["petrification", "statue_tf"], "desc": "Фетиш на превращение персонажа в каменную, золотую или ледяную статую.", "status": "yes", "note": ""}, {"id": "l4-6", "layer": 4, "name": "Овеществление и куклификация", "tags": ["objectification", "living_doll", "inanimate_tf", "dollification"], "desc": "Фетиш на превращение персонажа в предмет, манекен или живую куклу.", "status": "yes", "note": ""}, {"id": "l4-7", "layer": 4, "name": "Плюшефилия и плюшевая трансформация", "tags": ["plushophilia", "plush_tf"], "desc": "Фетиш на мягкие игрушки и превращение персонажа в плюшевую куклу.", "status": "yes", "note": ""}, {"id": "l4-8", "layer": 4, "name": "Живая одежда и костюм-симбиот", "tags": ["living_clothes", "symbiote_suit"], "desc": "Фантазийный фетиш на разумный костюм, который сам надевается на персонажа.", "status": "yes", "note": ""}, {"id": "l4-9", "layer": 4, "name": "Слизь и желе", "tags": ["slime", "goo"], "desc": "Фетиш на персонажей из вязкой слизи или покрытие тела гелем.", "status": "yes", "note": ""}, {"id": "l4-10", "layer": 4, "name": "Беременность и импрегнация", "tags": ["pregnant", "breeding", "impregnation"], "desc": "Фетиш на образ беременного персонажа и сюжеты зачатия.", "status": "yes", "note": ""}, {"id": "l4-11", "layer": 4, "name": "Мужская беременность", "tags": ["male_pregnancy", "mpreg"], "desc": "Фантазийный фетиш на беременность у мужских персонажей.", "status": "yes", "note": ""}, {"id": "l4-12", "layer": 4, "name": "Экстремальная беременность", "tags": ["extreme_pregnancy", "birthing"], "desc": "Фетиш на гипертрофированный живот и фантазийные сцены родов.", "status": "yes", "note": ""}, {"id": "l4-13", "layer": 4, "name": "Лактация и увеличение груди", "tags": ["lactation", "breast_expansion"], "desc": "Фетиш на выработку молока и стремительный рост груди.", "status": "yes", "note": ""}, {"id": "l4-14", "layer": 4, "name": "Бимбофикация", "tags": ["bimbofication", "personality_change"], "desc": "Фетиш на резкую трансформацию внешности и характера персонажа.", "status": "yes", "note": ""}, {"id": "l4-15", "layer": 4, "name": "Полная изоляция и маски", "tags": ["full_enclosure", "hood", "vacbed", "encasement"], "desc": "Фетиш на вакуумные кровати, глухие маски и полное укрытие тела.", "status": "yes", "note": ""}, {"id": "l4-16", "layer": 4, "name": "Живот и пупок", "tags": ["belly_play", "stomach_bulging", "navel_play"], "desc": "Фетиш на форму живота, выраженный рельеф изнутри и область пупка.", "status": "yes", "note": ""}, {"id": "l4-17", "layer": 4, "name": "Уши", "tags": ["ear_play"], "desc": "Фетиш на высокую чувствительность ушей и прикосновения к ним.", "status": "yes", "note": ""}, {"id": "l4-18", "layer": 4, "name": "Множественные органы", "tags": ["multi_breasts", "multi_genitalia"], "desc": "Фантазийный фетиш на нестандартное число анатомических органов.", "status": "yes", "note": ""}, {"id": "l4-19", "layer": 4, "name": "Прогрессия возраста", "tags": ["age_progression"], "desc": "Фетиш на ускоренное взросление или старение взрослого персонажа.", "status": "yes", "note": ""}, {"id": "l4-20", "layer": 4, "name": "Сексуальное истощение", "tags": ["sexual_exhaustion", "overuse"], "desc": "Фетиш на образ полностью утомлённого персонажа после длительной сцены.", "status": "yes", "note": ""}, {"id": "l4-21", "layer": 4, "name": "Механофилия", "tags": ["mechanophilia"], "desc": "Фетиш на машины, роботов, кибернетические тела и механизмы.", "status": "yes", "note": ""}, {"id": "l4-22", "layer": 4, "name": "Шрамы, бинты и медицина", "tags": ["scars", "bandages", "medical_play"], "desc": "Фетиш на эстетику бинтов, шрамов и медицинские ролевые осмотры.", "status": "yes", "note": ""}, {"id": "l4-23", "layer": 4, "name": "Топтание и фут-доминация", "tags": ["trampling"], "desc": "Фетиш на хождение доминанта по телу сабмиссива.", "status": "yes", "note": ""}, {"id": "l4-24", "layer": 4, "name": "Пони-плей", "tags": ["pony_play"], "desc": "Ролевой фетиш на упряжь, сбрую и образ ездовой лошади.", "status": "yes", "note": ""}, {"id": "l4-25", "layer": 4, "name": "Образ молочной коровы", "tags": ["hucow", "cow_play"], "desc": "Ролевой фетиш с коровьим принтом, колокольчиком и темой лактации.", "status": "yes", "note": ""}, {"id": "l4-26", "layer": 4, "name": "Форнифилия и живая мебель", "tags": ["forniphilia", "human_furniture"], "desc": "Фетиш на использование персонажа в роли кресла, подставки или стола.", "status": "yes", "note": ""}, {"id": "l4-27", "layer": 4, "name": "Сквозное проникновение", "tags": ["all_the_way_through"], "desc": "Нереалистичный фантазийный хентай-тег с преувеличенной анатомией.", "status": "yes", "note": ""}, {"id": "l4-28", "layer": 4, "name": "Аутофелляция", "tags": ["autofellatio"], "desc": "Фетиш на самостоятельную оральную стимуляцию за счёт гибкости тела.", "status": "yes", "note": ""}, {"id": "l4-29", "layer": 4, "name": "Откладывание яиц", "tags": ["egg_laying"], "desc": "Фантазийный фетиш на откладывание гладких яиц у нечеловеческих видов.", "status": "yes", "note": ""}, {"id": "l4-30", "layer": 4, "name": "Сомнофилия", "tags": ["somnophilia"], "desc": "Фетиш на сцены со спящим персонажем; часть художников вносит тег в список отказов.", "status": "yes", "note": ""}, {"id": "l5-0", "layer": 5, "name": "Поглощение мягкое и классическое", "tags": ["vore", "soft_vore", "maw", "oral_vore"], "desc": "Фантазийный фетиш на заглатывание персонажа целиком без увечий.", "status": "yes", "note": "Soft vore: без расчленения и гуро."}, {"id": "l5-1", "layer": 5, "name": "Альтернативные виды поглощения", "tags": ["tail_vore", "anal_vore", "absorption", "unbirth"], "desc": "Нишевые разновидности поглощения через хвост, тело или слияние.", "status": "yes", "note": "Soft vore: без расчленения и гуро."}, {"id": "l5-2", "layer": 5, "name": "Особые и безопасные виды поглощения", "tags": ["cock_vore", "breast_vore", "endo_vore", "endosoma", "soul_vore"], "desc": "Редкие варианты поглощения, включая безопасное пребывание внутри без вреда.", "status": "yes", "note": "Soft vore: без расчленения и гуро."}, {"id": "l5-3", "layer": 5, "name": "Жёсткое поглощение и переваривание", "tags": ["hard_vore", "digestion", "disposal"], "desc": "Жёсткая ветка поглощения с перевариванием и необратимым исходом.", "status": "no", "note": "Переваривание и необратимый исход. Это уже жёсткий vore, его Алена не берёт."}, {"id": "l5-4", "layer": 5, "name": "Плавление и лужа", "tags": ["melting", "puddle_tf"], "desc": "Фетиш на превращение твёрдого тела персонажа в жидкость или лужу.", "status": "maybe", "note": ""}, {"id": "l5-5", "layer": 5, "name": "Капсуляция и витрина", "tags": ["encapsulation", "display_case"], "desc": "Фетиш на помещение персонажа в прозрачную капсулу, янтарь или витрину.", "status": "maybe", "note": "Сюжет с «банкой» возможен, но строго без шок-контента."}, {"id": "l5-6", "layer": 5, "name": "Тяжёлое связывание и мумификация", "tags": ["heavy_bondage", "sensory_deprivation", "mummification"], "desc": "Фетиш на плотное обматывание всего тела с полным ограничением чувств.", "status": "maybe", "note": ""}, {"id": "l5-7", "layer": 5, "name": "Боди-модификации и клеймение", "tags": ["body_modification", "extreme_piercing", "implants", "branding", "permanent_marking"], "desc": "Фетиш на радикальный пирсинг, импланты и постоянные метки на коже.", "status": "maybe", "note": "Импланты обсуждаются по ситуации."}, {"id": "l5-8", "layer": 5, "name": "Насекомые и овипозиция", "tags": ["insect", "arachnid", "oviposition"], "desc": "Фантазийный фетиш на насекомых, паукообразных и откладывание яиц внутри тела.", "status": "maybe", "note": ""}, {"id": "l5-9", "layer": 5, "name": "Паразиты и симбиоты", "tags": ["parasite", "symbiote"], "desc": "Фантазийный фетиш на существ, которые контролируют тело носителя.", "status": "maybe", "note": ""}, {"id": "l5-10", "layer": 5, "name": "Гипертрофированные пропорции", "tags": ["hyper", "hyper_proportions", "hyper_fat", "hyper_muscle"], "desc": "Фетиш на экстремальное превышение естественных пропорций тела.", "status": "maybe", "note": "Зависит от конкретной сцены."}, {"id": "l5-11", "layer": 5, "name": "Подгузники и инфантилизация взрослых", "tags": ["diapers", "abdl"], "desc": "Нишевый фетиш на подгузники и ролевую инфантилизацию взрослых персонажей.", "status": "no", "note": "Инфантилизация близка к ageplay, а его Алена не рисует."}, {"id": "l5-12", "layer": 5, "name": "Контроль мочеиспускания и омораси", "tags": ["bathroom_control", "omorashi", "wetting"], "desc": "Фетиш на предельное сдерживание и потерю контроля над мочевым пузырём.", "status": "maybe", "note": ""}, {"id": "l5-13", "layer": 5, "name": "Метеоризм", "tags": ["farting", "eproctophilia"], "desc": "Узкий фетиш на кишечные газы в комической или доминантной подаче.", "status": "maybe", "note": ""}, {"id": "l5-14", "layer": 5, "name": "Клизменные практики", "tags": ["enema_play"], "desc": "Нишевый медицинский или БДСМ-фетиш на очистительные процедуры.", "status": "maybe", "note": ""}, {"id": "l5-15", "layer": 5, "name": "Уретральное зондирование", "tags": ["urethral_sounding"], "desc": "Редкий фетиш на введение тонких гладких стержней в уретру.", "status": "maybe", "note": ""}, {"id": "l5-16", "layer": 5, "name": "Фистинг, растяжение и пролапс", "tags": ["fisting", "gaping", "prolapse"], "desc": "Экстремальный физиологический фетиш на предельное растяжение тканей.", "status": "maybe", "note": ""}, {"id": "l5-17", "layer": 5, "name": "Болевые практики и удары по паху", "tags": ["cbt", "ballbusting", "impact_play", "needle_play", "electroplay"], "desc": "Жёсткий БДСМ-фетиш на интенсивное болевое воздействие, иглы и электроток.", "status": "maybe", "note": ""}, {"id": "l5-18", "layer": 5, "name": "Асфиксиофилия", "tags": ["breath_play", "choking"], "desc": "Рискованный фетиш на удушение и ограничение доступа воздуха.", "status": "maybe", "note": ""}, {"id": "l5-19", "layer": 5, "name": "Ломка разума", "tags": ["mind_break"], "desc": "Жёсткий сюжетный тег на полную потерю рассудка от перегрузки.", "status": "maybe", "note": ""}, {"id": "l5-20", "layer": 5, "name": "Ампутанты и кукольные суставы", "tags": ["amputee", "acrotomophilia"], "desc": "Редкий фетиш на отсутствие конечностей или съёмные кукольные шарниры.", "status": "maybe", "note": ""}, {"id": "l5-21", "layer": 5, "name": "Гипно-зомбификация и дроны", "tags": ["droneification", "hive_mind"], "desc": "Фетиш на стирание личности и включение персонажа в коллективный разум.", "status": "maybe", "note": ""}, {"id": "x-corpse-cosplay", "layer": 5, "name": "Живой персонаж в образе трупа", "tags": ["corpse_cosplay", "corpse_makeup"], "desc": "Живой персонаж изображает труп: грим, поза, эстетика. Сам персонаж жив.", "status": "yes", "note": "Только косплей или эстетика, не настоящий труп.", "extra": true}, {"id": "l6-0", "layer": 6, "name": "Гуро, расчленёнка и увечья", "tags": ["guro", "gore", "dismemberment", "mutilation_gore"], "desc": "Категория описывает открытые раны, тяжёлые увечья и расчленение.", "status": "no", "note": ""}, {"id": "l6-1", "layer": 6, "name": "Гуро-порно", "tags": ["guro_porn", "eroguro"], "desc": "Сочетание откровенного контента с эстетикой жестоких увечий и крови.", "status": "no", "note": ""}, {"id": "l6-2", "layer": 6, "name": "Копрофилия", "tags": ["scat", "coprophilia", "hyper_scat", "scat_torture"], "desc": "Экстремальный фетиш на фекалии; стандартный пункт в списке отказов.", "status": "no", "note": ""}, {"id": "l6-3", "layer": 6, "name": "Уролагния", "tags": ["watersports", "urolagnia", "hyper_watersports", "piss_enema"], "desc": "Фетиш на мочу и сцены мочеиспускания на партнёра.", "status": "no", "note": ""}, {"id": "l6-4", "layer": 6, "name": "Эметофилия", "tags": ["vomit", "emetophilia"], "desc": "Редкий экстремальный фетиш на рвоту.", "status": "no", "note": ""}, {"id": "l6-5", "layer": 6, "name": "Гематофилия", "tags": ["bloodplay", "heavy_blood"], "desc": "Фетиш на обильное кровотечение и порезы в интимном контексте.", "status": "no", "note": ""}, {"id": "l6-6", "layer": 6, "name": "Экстремальный боди-хоррор", "tags": ["body_horror", "grotesque_mutation", "deformity"], "desc": "Фетиш на гротескные мутации и отталкивающие деформации тела.", "status": "no", "note": ""}, {"id": "l6-7", "layer": 6, "name": "Паразитарный хоррор", "tags": ["parasite_horror"], "desc": "Жёсткая хоррор-ветка с разрушительным заражением тела паразитами.", "status": "no", "note": ""}, {"id": "l6-8", "layer": 6, "name": "Некроэстетика и разложение", "tags": ["necro_theme", "undead_gore", "decay_horror"], "desc": "Хоррор-категория с нежитью и эстетикой тления; запрещена на части площадок.", "status": "no", "note": "Настоящие трупы и разложение не берёт. Живой персонаж в образе трупа (косплей) есть отдельным пунктом в «Рисует»."}, {"id": "l6-9", "layer": 6, "name": "Болезни и инфекции", "tags": ["stds", "disease_fetish"], "desc": "Редкий табуированный фетиш на заразные болезни и патологии.", "status": "no", "note": ""}, {"id": "l6-10", "layer": 6, "name": "Каннибализм в хорроре", "tags": ["cannibalism_horror"], "desc": "Хоррор-категория с поеданием плоти; входит в строгий список отказов.", "status": "no", "note": ""}, {"id": "x-necro", "layer": 6, "name": "Некрофилия", "tags": ["necrophilia"], "desc": "Сексуализированные сцены с настоящими трупами.", "status": "no", "note": "Настоящие трупы Алена не рисует.", "extra": true}, {"id": "x-fatal-vore", "layer": 6, "name": "Фатальное поглощение", "tags": ["fatal_vore"], "desc": "Поглощение, которое заканчивается гибелью персонажа.", "status": "no", "note": "", "extra": true}, {"id": "l7-0", "layer": 7, "name": "Контент с несовершеннолетними", "tags": ["underage"], "desc": "Закон и правила всех площадок полностью запрещают откровенный контент с несовершеннолетними.", "status": "no", "note": ""}, {"id": "l7-1", "layer": 7, "name": "Недобровольное сексуализированное насилие", "tags": ["nonconsensual"], "desc": "Площадки и платёжные системы запрещают изображение реального или недобровольного насилия.", "status": "no", "note": ""}, {"id": "l7-2", "layer": 7, "name": "Зоофилия", "tags": ["zoophilia"], "desc": "Закон во многих странах и правила площадок запрещают сексуализированный контент с животными.", "status": "no", "note": ""}, {"id": "l7-3", "layer": 7, "name": "Пропаганда самоповреждения и суицида", "tags": ["self_harm"], "desc": "Площадки запрещают иллюстрации с пропагандой или поощрением самоповреждения и суицида.", "status": "no", "note": ""}, {"id": "l7-4", "layer": 7, "name": "Откровенный контент с реальными людьми без согласия", "tags": ["real_person_nsfw", "deepfake"], "desc": "Площадки и платёжные системы запрещают откровенные заказы с реальными людьми без их согласия.", "status": "no", "note": ""}, {"id": "x-ageplay", "layer": 7, "name": "Эйджплей", "tags": ["ageplay"], "desc": "Ролевая игра, где взрослый персонаж изображает ребёнка.", "status": "no", "note": "", "extra": true}]};
-const STORE = "ket-artist-status-v1";
-const LABEL = { yes: "Рисует", maybe: "По ситуации", no: "Не берёт" };
-const SHORT = { yes: "Yes", maybe: "Maybe", no: "No" };
-const NEXT = { yes: "maybe", maybe: "no", no: "yes" };
-const ORDER = ["yes", "maybe", "no"];
+/* ---------- data ---------- */
+const ITEMS = [
+  // Рисую
+  { id:"fandom", s:"yes", name:"Фандомы и оригинальные персонажи", tags:["fanart","original"], desc:"Можно заказать персонажей из любого фандома или своих оригинальных героев." },
+  { id:"any", s:"yes", name:"Большинство обычных и необычных тем", tags:["any_theme"], desc:"Беру почти всё стандартное и нестандартное, кроме пунктов из списка «Не рисую»." },
+  { id:"lingerie", s:"yes", name:"Бельё, чулки и откровенные наряды", tags:["lingerie","stockings","pantyhose"], desc:"Нижнее бельё, чулки, колготки и похожие наряды на персонаже." },
+  { id:"costume", s:"yes", name:"Костюмы и униформа", tags:["uniform","maid","bunny_girl"], desc:"Служебная форма, костюм горничной, зайчика и другие ролевые образы." },
+  { id:"bdsm", s:"yes", name:"Лёгкий БДСМ и связывание", tags:["soft_bdsm","bondage","shibari"], desc:"Добровольная игра в доминирование, верёвки, наручники и повязки." },
+  { id:"pinup", s:"yes", name:"Пинап и дразнящие позы", tags:["pinup","teasing"], desc:"Кокетливые позы и лёгкий флирт в кадре." },
+  { id:"vore", s:"yes", name:"Soft vore / поглощение", tags:["soft_vore","vore"], desc:"Фантазийное поглощение персонажа целиком, без расчленения и гуро." },
+  { id:"fluids", s:"yes", name:"Обилие жидкостей", tags:["excessive_cum","cum_flood","excessive_fluids"], desc:"Сцена с очень большим количеством жидкостей, вплоть до лужи или затопленной комнаты." },
+  { id:"corpse", s:"yes", name:"Живой персонаж в образе трупа", tags:["corpse_cosplay"], desc:"Живой персонаж изображает труп: грим, поза, эстетика. Только косплей, не настоящий труп." },
+  { id:"refs", s:"yes", name:"Идеи по референсам", tags:["reference"], desc:"Конкретные идеи по фото или видео из переписки, если референс согласован." },
+  // По ситуации
+  { id:"hyper", s:"maybe", name:"Hyper / гипер-размеры", tags:["hyper","hyper_proportions"], desc:"Сильно преувеличенные пропорции тела. Беру или нет, зависит от конкретной сцены." },
+  { id:"implants", s:"maybe", name:"Импланты", tags:["implants"], desc:"Импланты в теле персонажа. Обсуждается по ситуации." },
+  { id:"jar", s:"maybe", name:"Сюжет с «банкой»", tags:["encapsulation","display_case"], desc:"Персонаж в банке, капсуле или витрине. Возможно, но строго без шок-контента." },
+  { id:"border", s:"maybe", name:"Редкие пограничные темы", tags:["niche"], desc:"Редкие темы, которых нет в списке «Не рисую». Решаю по согласованию." },
+  // Не рисую
+  { id:"guro", s:"no", name:"Гуро и расчленение", tags:["guro","guro_porn","dismemberment"], desc:"Открытые раны, увечья, расчленение и гуро-порно." },
+  { id:"hardvore", s:"no", name:"Жёсткое и фатальное поглощение", tags:["hard_vore","fatal_vore","digestion"], desc:"Поглощение с перевариванием или гибелью персонажа." },
+  { id:"necro", s:"no", name:"Настоящие трупы", tags:["necrophilia"], desc:"Сцены с реальными мёртвыми телами. Косплей живого персонажа под труп сюда не относится." },
+  { id:"age", s:"no", name:"Разница в возрасте", tags:["age_difference","ageplay","underage"], desc:"Разница в возрасте между персонажами и насилие, связанное с ней." },
+  { id:"scat", s:"no", name:"Копрофилия и жёсткие туалетные темы", tags:["scat","coprophilia"], desc:"Скат и другие жёсткие туалетные фетиши." },
+  { id:"noncon", s:"no", name:"Насилие без согласия", tags:["non-con","nonconsensual"], desc:"Жёсткое насилие без согласия и шок-контент." },
+  { id:"bottom", s:"no", name:"Экстремальные и шокирующие темы", tags:["gore","body_horror"], desc:"Почти всё из самых жёстких категорий, кроме hyper и имплантов: их обсуждаю отдельно." },
+  { id:"illegal", s:"no", name:"Запрещённое и нелегальное", tags:["illegal"], desc:"Всё, что запрещено законом или правилами площадок, и аморальные темы." }
+];
 
+const PRICES = [
+  { t:"Портрет", k:"По плечи", g:"g1", icon:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>' },
+  { t:"По пояс", k:"Халф", g:"g2", icon:'<circle cx="12" cy="6" r="3.5"/><path d="M6 21v-4c0-3.3 2.7-6 6-6s6 2.7 6 6v4"/>' },
+  { t:"Полный рост", k:"Фулл", g:"g4", icon:'<circle cx="12" cy="4.5" r="2.8"/><path d="M12 7.5v7m0-5-4 3m4-3 4 3m-4 2-3 7m3-7 3 7"/>' },
+  { t:"Комикс", k:"Сцена", g:"g3", icon:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M3 12h9"/>' }
+];
+
+const WORKS = [
+  { t:"Слот под арт #1", c:"Персонажи", g:"g1" },
+  { t:"Слот под арт #2", c:"Сцены", g:"g2" },
+  { t:"Слот под арт #3", c:"Скетчи", g:"g3" },
+  { t:"Слот под арт #4", c:"Персонажи", g:"g4" },
+  { t:"Слот под арт #5", c:"Сцены", g:"g5" },
+  { t:"Слот под арт #6", c:"Скетчи", g:"g6" }
+];
+
+/* ---------- utils ---------- */
+const LABEL = { yes:"Рисую", maybe:"По ситуации", no:"Не рисую" };
+const NEXT = { yes:"maybe", maybe:"no", no:"yes" };
+const ORDER = ["yes","maybe","no"];
+const STORE = "ket-artist-status-v2";
 const defaults = {};
-DATA.items.forEach(it => { defaults[it.id] = it.status; });
+ITEMS.forEach(it => defaults[it.id] = it.s);
 let overrides = {};
-try { overrides = JSON.parse(localStorage.getItem(STORE) || "{}") || {}; } catch (e) { overrides = {}; }
+try { overrides = JSON.parse(localStorage.getItem(STORE) || "{}") || {}; } catch(e) {}
+const statusOf = it => ORDER.includes(overrides[it.id]) ? overrides[it.id] : defaults[it.id];
+const save = () => { try { localStorage.setItem(STORE, JSON.stringify(overrides)); } catch(e) {} };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm = s => String(s).toLowerCase().replace(/ё/g,"е");
 
-const state = { view: "layers", filter: "all", q: "", open: new Set(), allOpen: false };
-
-function statusOf(it) {
-  const o = overrides[it.id];
-  return ORDER.includes(o) ? o : defaults[it.id];
-}
-function saveOverrides() {
-  try { localStorage.setItem(STORE, JSON.stringify(overrides)); } catch (e) {}
-}
-function esc(s) {
-  return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-}
-function norm(s) { return String(s).toLowerCase().replace(/ё/g, "е"); }
-
-function matches(it) {
-  if (state.filter !== "all" && statusOf(it) !== state.filter) return false;
-  if (!state.q) return true;
-  const hay = norm(it.name + " " + it.tags.join(" ") + " " + it.tags.join(" ").replace(/_/g, " ") + " " + it.desc + " " + (it.note || ""));
-  return state.q.split(/\s+/).filter(Boolean).every(w => hay.includes(w));
-}
-
-function cardHTML(it, showLayer) {
-  const st = statusOf(it);
-  const open = state.allOpen || state.open.has(it.id);
-  const changed = statusOf(it) !== defaults[it.id];
-  const layerName = DATA.layers[it.layer - 1].num;
-  return '<article class="card ' + st + (open ? " open" : "") + (changed ? " changed" : "") + '" data-id="' + it.id + '">' +
-    '<div class="chead" data-toggle="' + it.id + '">' +
-      '<div class="cname">' + esc(it.name) + (it.extra ? '<span class="extra">из переписки</span>' : "") +
-        '<small>' + esc(it.tags.join(", ")) + (showLayer ? ' · <span class="lay">' + esc(layerName) + "</span>" : "") + "</small></div>" +
-      '<button class="st ' + st + '" data-status="' + it.id + '" title="' + esc(LABEL[st]) + '">' + esc(LABEL[st]) + "</button>" +
-      '<span class="arrow">▸</span>' +
-    "</div>" +
-    '<div class="det"><div class="detin">' + esc(it.desc) +
-      (it.note ? '<div class="note">' + esc(it.note) + "</div>" : "") +
-      '<div class="tags">' + it.tags.map(t => '<span class="tag">' + esc(t) + "</span>").join("") + "</div>" +
-    "</div></div></article>";
-}
-
-function counts(list) {
-  const c = { yes: 0, maybe: 0, no: 0 };
-  list.forEach(it => c[statusOf(it)]++);
-  return c;
-}
-
-function render() {
-  const main = document.getElementById("main");
-  const visible = DATA.items.filter(matches);
-  let html = "";
-  if (state.view === "layers") {
-    DATA.layers.forEach(L => {
-      const inLayer = DATA.items.filter(it => it.layer === L.n);
-      const vis = inLayer.filter(matches);
-      if (!vis.length) return;
-      const c = counts(inLayer);
-      html += '<section class="layer" style="--accent:#' + L.accent.replace(/^020617$/, "64748b") + '">' +
-        '<div class="lhead"><h2>' + esc(L.num) + ". " + esc(L.name) + '</h2><span class="pct">' + esc(L.pct) + "</span>" +
-        '<span class="lc"><span class="pill yes">' + c.yes + '</span><span class="pill maybe">' + c.maybe + '</span><span class="pill no">' + c.no + "</span></span>" +
-        "<p>" + esc(L.desc) + "</p></div>" +
-        '<div class="grid">' + vis.map(it => cardHTML(it, false)).join("") + "</div></section>";
-    });
-  } else {
-    html += '<div class="cols">' + ORDER.map(st => {
-      const list = visible.filter(it => statusOf(it) === st);
-      const title = { yes: "Yes · Рисует", maybe: "Maybe · По ситуации", no: "No · Не берёт" }[st];
-      return '<section class="col ' + st + '"><div class="colhead"><span>' + title + "</span><span>" + list.length + "</span></div>" +
-        (list.length ? '<div class="grid">' + list.map(it => cardHTML(it, true)).join("") + "</div>" : '<div class="empty">Пусто</div>') +
-        "</section>";
-    }).join("") + "</div>";
-  }
-  main.innerHTML = html;
-  document.getElementById("noresults").style.display = visible.length ? "none" : "block";
-  const all = counts(DATA.items);
-  ORDER.forEach(st => { document.getElementById("c-" + st).textContent = all[st]; });
-}
-
-function toast(msg) {
+function toast(msg){
   const t = document.getElementById("toast");
-  t.textContent = msg;
-  t.classList.add("show");
-  clearTimeout(toast._t);
-  toast._t = setTimeout(() => t.classList.remove("show"), 2200);
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("show"), 2200);
+}
+async function copyText(text, okMsg){
+  try { await navigator.clipboard.writeText(text); toast(okMsg); return; } catch(e) {}
+  const ta = document.createElement("textarea");
+  ta.value = text; document.body.appendChild(ta); ta.select();
+  let ok = false; try { ok = document.execCommand("copy"); } catch(e) {}
+  ta.remove();
+  if (ok) { toast(okMsg); return; }
+  document.getElementById("copyText").value = text;
+  document.getElementById("copyDlg").showModal();
 }
 
-function summaryText() {
-  const lines = [];
-  lines.push("KET (@Lolya_chan) — что рисую, а что нет");
-  lines.push("Цена: от 2 000 ₽");
-  lines.push("");
-  lines.push("Общее:");
-  lines.push("• Открыта к фандомам и любым идеям вне стоп-листа.");
-  lines.push("• Референсы (фото или видео) можно прислать на согласование.");
-  lines.push("• Если темы нет в списке, спросите в личке.");
-  const head = { yes: "Рисую (Yes):", maybe: "По ситуации (Maybe):", no: "Не рисую (No):" };
-  ORDER.forEach(st => {
-    lines.push("");
-    lines.push(head[st]);
-    DATA.layers.forEach(L => {
-      const list = DATA.items.filter(it => it.layer === L.n && statusOf(it) === st);
-      if (!list.length) return;
-      lines.push("— " + L.num + ". " + L.name);
-      list.forEach(it => lines.push("• " + it.name + " (" + it.tags.join(", ") + ")" + (it.note ? " — " + it.note : "")));
-    });
-  });
-  return lines.join("\n");
+/* ---------- tabs ---------- */
+const PAGES = ["list","prices","works","contacts"];
+function showPage(p, push){
+  if (!PAGES.includes(p)) p = "list";
+  document.querySelectorAll(".tab").forEach(b => b.classList.toggle("on", b.dataset.page === p));
+  document.querySelectorAll(".page").forEach(s => s.classList.toggle("on", s.id === "page-" + p));
+  if (push) history.replaceState(null, "", "#" + p);
 }
+document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => { showPage(b.dataset.page, true); window.scrollTo({top:0, behavior:"smooth"}); }));
+window.addEventListener("hashchange", () => showPage(location.hash.slice(1), false));
 
-async function copySummary() {
-  const text = summaryText();
-  try {
-    await navigator.clipboard.writeText(text);
-    toast("Сводка скопирована");
-  } catch (e) {
-    const ta = document.createElement("textarea");
-    ta.value = text; document.body.appendChild(ta); ta.select();
-    let ok = false;
-    try { ok = document.execCommand("copy"); } catch (e2) {}
-    ta.remove();
-    if (ok) { toast("Сводка скопирована"); return; }
-    document.getElementById("copyText").value = text;
-    document.getElementById("copyDlg").showModal();
-  }
+/* ---------- list ---------- */
+const listState = { filter:"all", q:"", open:new Set() };
+function itemHTML(it){
+  const st = statusOf(it);
+  const open = listState.open.has(it.id);
+  return '<article class="item ' + st + (open ? " open" : "") + (st !== defaults[it.id] ? " changed" : "") + '" data-id="' + it.id + '">' +
+    '<div class="ihead" data-toggle="' + it.id + '"><div class="iname">' + esc(it.name) + '<small>' + esc(it.tags.join(", ")) + '</small></div>' +
+    '<button class="st ' + st + '" data-status="' + it.id + '">' + LABEL[st] + '</button><span class="arrow">▸</span></div>' +
+    '<div class="det"><div class="detin">' + esc(it.desc) + '<div class="tags">' + it.tags.map(t => '<span class="tag">' + esc(t) + '</span>').join("") + '</div></div></div></article>';
 }
-
-document.getElementById("main").addEventListener("click", ev => {
-  const stBtn = ev.target.closest("[data-status]");
-  if (stBtn && document.body.classList.contains("edit")) {
-    const id = stBtn.getAttribute("data-status");
-    const it = DATA.items.find(x => x.id === id);
-    const next = NEXT[statusOf(it)];
-    if (next === defaults[id]) delete overrides[id]; else overrides[id] = next;
-    saveOverrides();
-    render();
-    return;
+function visible(it){
+  if (listState.filter !== "all" && statusOf(it) !== listState.filter) return false;
+  if (!listState.q) return true;
+  const hay = norm(it.name + " " + it.tags.join(" ") + " " + it.tags.join(" ").replace(/_/g," ") + " " + it.desc);
+  return listState.q.split(/\s+/).filter(Boolean).every(w => hay.includes(w));
+}
+function renderList(){
+  const vis = ITEMS.filter(visible);
+  const titles = { yes:"Yes · Рисую", maybe:"Maybe · По ситуации", no:"No · Не рисую" };
+  const cols = ORDER.filter(st => listState.filter === "all" || listState.filter === st);
+  const box = document.getElementById("cols");
+  box.style.gridTemplateColumns = cols.length === 1 ? "minmax(0,560px)" : "";
+  box.innerHTML = cols.map(st => {
+    const list = vis.filter(it => statusOf(it) === st);
+    return '<section class="col ' + st + '"><div class="colhead"><span>' + titles[st] + '</span><span class="n">' + list.length + '</span></div>' +
+      (list.length ? '<div class="items">' + list.map(itemHTML).join("") + '</div>' : '<div class="empty">Пусто</div>') + '</section>';
+  }).join("");
+  document.getElementById("noresults").style.display = vis.length ? "none" : "block";
+}
+document.getElementById("cols").addEventListener("click", ev => {
+  const sb = ev.target.closest("[data-status]");
+  if (sb && document.body.classList.contains("edit")) {
+    const id = sb.dataset.status;
+    const it = ITEMS.find(x => x.id === id);
+    const nx = NEXT[statusOf(it)];
+    if (nx === defaults[id]) delete overrides[id]; else overrides[id] = nx;
+    save(); renderList(); return;
   }
-  const head = ev.target.closest("[data-toggle]");
-  if (head) {
-    const id = head.getAttribute("data-toggle");
-    const card = head.parentElement;
-    if (state.allOpen) {
-      // leave "expand all" mode but keep other cards open
-      state.allOpen = false;
-      document.querySelectorAll(".card.open").forEach(c => state.open.add(c.getAttribute("data-id")));
-      document.getElementById("expandBtn").textContent = "Раскрыть все описания";
-    }
-    if (state.open.has(id)) { state.open.delete(id); card.classList.remove("open"); }
-    else { state.open.add(id); card.classList.add("open"); }
+  const h = ev.target.closest("[data-toggle]");
+  if (h) {
+    const id = h.dataset.toggle;
+    if (listState.open.has(id)) listState.open.delete(id); else listState.open.add(id);
+    h.parentElement.classList.toggle("open");
   }
-});
-
-document.getElementById("viewSeg").addEventListener("click", ev => {
-  const b = ev.target.closest("button"); if (!b) return;
-  state.view = b.dataset.view;
-  document.querySelectorAll("#viewSeg button").forEach(x => x.classList.toggle("on", x === b));
-  render();
 });
 document.getElementById("filterSeg").addEventListener("click", ev => {
   const b = ev.target.closest("button"); if (!b) return;
-  state.filter = b.dataset.f;
+  listState.filter = b.dataset.f;
   document.querySelectorAll("#filterSeg button").forEach(x => x.classList.toggle("on", x === b));
-  render();
+  renderList();
 });
-document.getElementById("search").addEventListener("input", ev => {
-  state.q = norm(ev.target.value.trim());
-  render();
-});
-document.getElementById("editToggle").addEventListener("change", ev => {
-  document.body.classList.toggle("edit", ev.target.checked);
-});
+document.getElementById("search").addEventListener("input", ev => { listState.q = norm(ev.target.value.trim()); renderList(); });
+document.getElementById("editToggle").addEventListener("change", ev => document.body.classList.toggle("edit", ev.target.checked));
 document.getElementById("resetBtn").addEventListener("click", () => {
   if (!Object.keys(overrides).length) { toast("Правок нет"); return; }
   if (!confirm("Сбросить все правки статусов?")) return;
-  overrides = {};
-  saveOverrides();
-  render();
-  toast("Статусы сброшены");
+  overrides = {}; save(); renderList(); toast("Статусы сброшены");
 });
-document.getElementById("copyBtn").addEventListener("click", copySummary);
-document.getElementById("expandBtn").addEventListener("click", ev => {
-  state.allOpen = !state.allOpen;
-  if (!state.allOpen) state.open.clear();
-  ev.target.textContent = state.allOpen ? "Свернуть все описания" : "Раскрыть все описания";
-  render();
+function listText(){
+  const L = ["KET (@Lolya_chan) — что рисую и что нет", "Цена: от 2 000 ₽", ""];
+  const head = { yes:"Рисую (Yes):", maybe:"По ситуации (Maybe):", no:"Не рисую (No):" };
+  ORDER.forEach(st => {
+    L.push(head[st]);
+    ITEMS.filter(it => statusOf(it) === st).forEach(it => L.push("• " + it.name + " (" + it.tags.join(", ") + ")"));
+    L.push("");
+  });
+  L.push("Если темы нет в списке, спросите в ЛС: @Lolya_chan");
+  return L.join("\n");
+}
+document.getElementById("copyBtn").addEventListener("click", () => copyText(listText(), "Список скопирован"));
+
+/* ---------- prices ---------- */
+document.getElementById("prices").innerHTML = PRICES.map((p, i) =>
+  '<div class="flip" tabindex="0" role="button" aria-label="' + esc(p.t + ", " + p.k) + '. Нажмите, чтобы перевернуть">' +
+  '<div class="flipin">' +
+    '<div class="face front"><div class="ico"><svg viewBox="0 0 24 24">' + p.icon + '</svg></div><h3>' + esc(p.t) + '</h3><div class="kind">' + esc(p.k) + '</div>' +
+      '<div class="cost">от 2 000 ₽</div><span class="soon">Скоро заполню</span><div class="tip">Нажмите, чтобы перевернуть</div></div>' +
+    '<div class="face back"><div class="ico"><svg viewBox="0 0 24 24">' + p.icon + '</svg></div><h3>' + esc(p.t) + ' · ' + esc(p.k) + '</h3>' +
+      '<p>Детали тарифа появятся позже.</p><p>Базовая цена от 2 000 ₽.</p><p>Уточнить в ЛС: @Lolya_chan</p><div class="tip" style="margin-top:auto">Нажмите ещё раз, чтобы вернуть</div></div>' +
+  '</div></div>').join("");
+document.querySelectorAll(".flip").forEach(card => {
+  const flip = () => {
+    if (card.classList.contains("turned")) { card.classList.remove("turned"); return; }
+    // spin full 360 then settle on the back side
+    card.classList.add("spin");
+    const inner = card.querySelector(".flipin");
+    const done = () => { card.classList.remove("spin"); card.classList.add("turned"); inner.removeEventListener("animationend", done); };
+    inner.addEventListener("animationend", done);
+  };
+  card.addEventListener("click", flip);
+  card.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); } });
 });
+
+/* ---------- gallery ---------- */
+const IMG_ICON = '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-8 8"/></svg>';
+let galFilter = "all";
+function renderGallery(){
+  const list = WORKS.filter(w => galFilter === "all" || w.c === galFilter);
+  document.getElementById("gallery").innerHTML = list.map(w => {
+    const i = WORKS.indexOf(w);
+    return '<figure class="art ' + w.g + '" data-i="' + i + '" tabindex="0"><div class="ph">' + IMG_ICON + '</div><figcaption class="cap"><b>' + esc(w.t) + '</b><span>' + esc(w.c) + '</span></figcaption></figure>';
+  }).join("");
+}
+document.getElementById("galSeg").addEventListener("click", ev => {
+  const b = ev.target.closest("button"); if (!b) return;
+  galFilter = b.dataset.g;
+  document.querySelectorAll("#galSeg button").forEach(x => x.classList.toggle("on", x === b));
+  renderGallery();
+});
+let lbIndex = 0;
+function lbShow(i){
+  lbIndex = (i + WORKS.length) % WORKS.length;
+  const w = WORKS[lbIndex];
+  const img = document.getElementById("lbImg");
+  img.className = "lbimg " + w.g;
+  img.innerHTML = IMG_ICON;
+  document.getElementById("lbTitle").textContent = w.t;
+  document.getElementById("lbCat").textContent = w.c;
+  document.getElementById("lightbox").classList.add("on");
+}
+const lbClose = () => document.getElementById("lightbox").classList.remove("on");
+document.getElementById("gallery").addEventListener("click", ev => { const a = ev.target.closest(".art"); if (a) lbShow(+a.dataset.i); });
+document.getElementById("gallery").addEventListener("keydown", ev => { const a = ev.target.closest(".art"); if (a && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); lbShow(+a.dataset.i); } });
+document.getElementById("lbClose").addEventListener("click", lbClose);
+document.getElementById("lbPrev").addEventListener("click", () => lbShow(lbIndex - 1));
+document.getElementById("lbNext").addEventListener("click", () => lbShow(lbIndex + 1));
+document.getElementById("lightbox").addEventListener("click", ev => { if (ev.target.id === "lightbox") lbClose(); });
+document.addEventListener("keydown", ev => {
+  if (!document.getElementById("lightbox").classList.contains("on")) return;
+  if (ev.key === "Escape") lbClose();
+  if (ev.key === "ArrowLeft") lbShow(lbIndex - 1);
+  if (ev.key === "ArrowRight") lbShow(lbIndex + 1);
+});
+
+/* ---------- contacts ---------- */
+document.getElementById("copyNick").addEventListener("click", () => copyText("@Lolya_chan", "Ник скопирован"));
 document.getElementById("closeDlg").addEventListener("click", () => document.getElementById("copyDlg").close());
 
-render();
+renderList();
+renderGallery();
+showPage(location.hash.slice(1), false);
 </script>
 </body>
 </html>
